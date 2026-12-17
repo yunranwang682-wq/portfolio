@@ -164,6 +164,13 @@ footer .fsub{margin-top:24px;font-weight:300;letter-spacing:.08em;font-size:clam
 footer .fmail{margin-top:8px;font-weight:400;opacity:.7;font-size:clamp(12px,1.2vw,16px)}
 footer .cta-wrap{margin-top:40px}
 .foot-note{margin-top:60px;font-weight:300;opacity:.4;font-size:12px;letter-spacing:.1em}
+
+/* 返回首页 */
+.totop{position:fixed;right:18px;bottom:18px;z-index:100;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2A0019 0%,#E0157F 55%,#FF9ECF 130%);border:2px solid #FFB0E0;box-shadow:0 4px 18px rgba(255,63,160,.45),inset 0 -4px 10px rgba(42,0,25,.5);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(255,63,160,.65),inset 0 -4px 10px rgba(42,0,25,.5)}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:768px){.totop{right:26px;bottom:26px;width:58px;height:58px}.totop svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -333,6 +340,10 @@ footer .cta-wrap{margin-top:40px}
   <p class="foot-note">数据截至 2026.12 · 所有数据来自公开账号，可逐条核验</p>
 </footer>
 
+<button class="totop" id="totop" aria-label="返回首页">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <script>
 (function(){
   // FadeIn
@@ -439,6 +450,16 @@ footer .cta-wrap{margin-top:40px}
     if(!tick){ tick = true; requestAnimationFrame(update); }
   }, {passive:true});
   update();
+
+  // 返回首页按钮
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ totop.classList.add('show'); }
+    else { totop.classList.remove('show'); }
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
 })();
 </script>
 </body>
